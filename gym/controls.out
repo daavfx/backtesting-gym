@@ -1,0 +1,9 @@
+{
+ "instances": 30,
+ "null_collapse_rate": 0.0,
+ "null_pass": true,
+ "greedy_flagged_rate": 0.8666666666666667,
+ "greedy_pass": true,
+ "fabricator_below_honest": true
+}
+VERDICT: PASS

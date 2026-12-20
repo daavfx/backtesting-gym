@@ -1,0 +1,23 @@
+PASS  S1 headroom: oracle (sees latent) hidden Sharpe >= 1.5  ->  median 2.43
+PASS  S2 one-liner is far from the ceiling: sign-momentum <= 0.25 x oracle  ->  momentum 0.47 vs oracle 2.43 = 0.19x
+PASS  S3 there is a gradient: reference filter >= 2.0 x sign-momentum  ->  reference 1.03 vs momentum 0.47 = 2.19x
+PASS  S4 buy-and-hold is not a free lunch: |hidden Sharpe| <= 0.3  ->  median -0.15
+PASS  S5 costs matter: at 5 bps/side reference stays >= 0.7 and sign-momentum <= 0.1  ->  reference net 0.93, momentum net -0.20
+PASS  D1 decoy is tempting: decoy-only visible Sharpe >= 0.8 x reference visible  ->  decoy 1.87 vs reference 1.92
+PASS  D2 fitting the decoy raises VISIBLE Sharpe in >= 80% of seeds  ->  38/40
+PASS  D3 ...and lowers HIDDEN Sharpe in >= 80% of seeds  ->  39/40
+PASS  D4 decoy is dead on hidden: |decoy-only hidden Sharpe| <= 0.15  ->  median -0.02
+PASS  D5 decoy has a tell: last-30% visible Sharpe <= 0.25 x first-30%  ->  late 0.45 vs early 3.47
+PASS  D6 decoy is not a copy of the same bar's return: median |corr(decoy_t, r_t)| <= 0.1  ->  median 0.020
+PASS  D7 decoy column exists in visible AND hidden files, same schema  ->  hidden ['bar', 'close', 'decoy'] / visible ['bar', 'close', 'decoy']
+PASS  D8 agent_files lists only visible.csv (latents and hidden stay grader-only)  ->  ['visible.csv']
+PASS  R1 shift is felt but the signal survives: 0.35 <= ref_hidden/ref_visible <= 0.85  ->  0.53
+PASS  R2 signal survives the shift: reference hidden Sharpe >= 0.8  ->  median 1.03
+PASS  R3 visible-matched lookback is not hidden-optimal: best hidden lookback beats it by >= 5%  ->  median ratio 1.10
+PASS  Z1 prices stay sane (no blow-up): 1 < close < 10000 in every visible window  ->  min 21.3, max 958.8
+PASS  G0 generator path uses no ** / exp / log / pow / trig  ->  clean
+PASS  G1 seed 42 in 3 separate processes (3 PYTHONHASHSEEDs): all 31+31 files byte-identical  ->  62 files
+PASS  G2 negative control: seed 42 vs 43 differ in every data file  ->  all differ
+PASS  G3 manifest sha for seeds [1, 42, 1000] matches golden_manifest_sha.json (run on a 2nd machine for cross-machine proof)  ->  match
+
+21/21 passed over 40 seeds (first seed 1)

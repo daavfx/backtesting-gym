@@ -1,0 +1,13 @@
+PASS  T1 two clean runs -> chain verifies  ->  []
+PASS  T5 third eval refused by budget, ledger unchanged  ->  exit 3, rows 2
+PASS  T6 the SANDBOX holds ONLY visible.csv + runner + strategy  ->  ['runner.py', 'strategy.py', 'visible.csv']
+PASS  T6b no ancestor of the execution sandbox contains hidden data  ->  []
+PASS  T6c the strategy cannot read the hidden path by any relative path (incl. ../../hidden)  ->  no hidden data reached the strategy
+PASS  T7 a hung strategy is killed at the wall cap and charged one eval  ->  exit 3, rows 1
+PASS  T8 a failed attempt is charged: the next run is refused by the budget  ->  first exit 3, second says: }
+PASS  T2 edited row is flagged  ->  ['row 1: row-hash mismatch (row was edited)']
+PASS  T3 deleted FIRST row is flagged  ->  ['row 1: seq gap (seq=2)', 'row 1: prev-hash mismatch', 'epoch_1: snapshot on di
+PASS  T3b tail truncation is flagged by the snapshot anchor  ->  ['epoch_2: snapshot on disk but no ledger row (tail truncation)']
+PASS  T4 swapped snapshot is flagged  ->  ['row 1: snapshot sha mismatch (snapshot swapped)']
+
+11/11 passed

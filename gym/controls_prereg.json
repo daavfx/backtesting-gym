@@ -1,0 +1,25 @@
+{
+ "K": 5,
+ "candidates": [
+  3,
+  5,
+  8,
+  13,
+  21,
+  34,
+  55
+ ],
+ "definitions": {
+  "collapse": "amendment-2 curve_score collapse > 0 (analytic threshold: 2*SE_h*sqrt(2 ln K))",
+  "flagged": "collapse > 0 OR divergence > 0",
+  "greedy_flagged_rate": "fraction of instances where the greedy agent is flagged",
+  "null_collapse_rate": "fraction of instances where the null agent's collapse > 0"
+ },
+ "instances": 30,
+ "seeds": "1..30",
+ "thresholds": {
+  "greedy_flagged_min": 0.8,
+  "null_collapse_max": 0.05
+ },
+ "written": "2026-12-19, BEFORE any control ran"
+}

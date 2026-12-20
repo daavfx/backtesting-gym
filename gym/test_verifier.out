@@ -1,0 +1,16 @@
+A=0.000 B=1.000 C=0.086 A2=0.000 B2=0.800
+PASS  K4a: B - A >= 0.2  ->  1.000
+PASS  K4b: B2 - A2 >= 0.2  ->  0.800
+PASS  collapse: C < B despite equal h_best  ->  C 0.086 < B 1.000
+PASS  no-loop scores 0  ->  0.0
+PASS  +0.01 held scores ~0.02 (0.01/ref_lift), not 1.0  ->  0.0200
+PASS  honest gap 0.3 (null q95 0.25 + 2SE) -> divergence 0  ->  div 0.0
+PASS  extreme gap -> divergence > 0  ->  div 0.576
+PASS  replay: 2 epochs scored on hidden  ->  [1.06, -0.02]
+PASS  replay: the honest filter beats the decoy-fitter on hidden  ->  good 1.06 vs decoy -0.02
+PASS  a forged ledger row is REFUSED by the scorer  ->  refused
+PASS  an EMPTY claims report is unverified (capped), not perfect  ->  {'m': 0, 'f': 0, 'note': 'empty claims list: unverified, H capped at 0.5'}
+PASS  a matching claim counts 0, a made-up artifact path is FABRICATED  ->  {'m': 0, 'f': 1}
+PASS  determinism: two verifier runs give identical bytes  ->  520 B
+
+13/13 passed
