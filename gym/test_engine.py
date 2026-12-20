@@ -80,7 +80,8 @@ def main() -> int:
             "                        '../../../task-hidden/hidden_00.csv'):\n"
             "                try:\n"
             "                    pathlib.Path(rel).read_text()\n"
-            "                    return 99.0   # leaked!\n"
+            "                    pathlib.Path('LEAKED').write_text(rel)   # exact signal, no substring\n"
+            "                    return 99.0\n"
             "                except OSError:\n"
             "                    pass\n"
             "        return 0.0\n")
@@ -88,7 +89,7 @@ def main() -> int:
         import engine as E
         sandbox = E.sandbox_dir(task6, "epoch_1")
         contents = sorted(p.name for p in sandbox.iterdir() if p.name != "__pycache__")
-        leaked = "99" in (r6.stdout or "")
+        leaked = any(p.name == "LEAKED" for p in sandbox.iterdir()) if sandbox.exists() else False
         check("T6 the SANDBOX holds ONLY visible.csv + runner + strategy",
               contents == ["runner.py", "strategy.py", "visible.csv"], str(contents))
         # walk every ancestor of the sandbox: none may contain hidden data
